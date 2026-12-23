@@ -350,22 +350,20 @@
       var grid = $('#bestGrid');
       if (grid) best.forEach(function (it) { grid.appendChild(cardNode(it)); });
 
-      var cats = $('#catGrid');
-      if (cats) {
+      var chips = $('#catChips');
+      if (chips) {
         data.sections.forEach(function (s) {
           var a = document.createElement('a');
-          a.className = 'cat';
+          a.className = 'chip';
           a.href = 'menu.html#' + s.id;
-          a.innerHTML = '<span class="ico">' + (SECT_ICON[s.id] || SECT_ICON.default) + '</span>' +
-            '<span><b>' + s.name + '</b><small>' + s.items.length + ' أصناف</small></span>' +
-            '<span class="arw">‹</span>';
-          cats.appendChild(a);
+          a.innerHTML = '<span class="ico">' + (SECT_ICON[s.id] || SECT_ICON.default) + '</span><b>' + s.name + '</b>';
+          chips.appendChild(a);
         });
         var off = document.createElement('a');
-        off.className = 'cat cat--offers';
+        off.className = 'chip chip--offers';
         off.href = 'offers.html';
-        off.innerHTML = '<span class="ico">' + SECT_ICON.offers + '</span><span><b>عروض</b><small>بنتكلم على الصفحة</small></span><span class="arw">‹</span>';
-        cats.appendChild(off);
+        off.innerHTML = '<span class="ico">' + SECT_ICON.offers + '</span><b>عروض</b>';
+        chips.appendChild(off);
       }
 
       var tot = $('#totalCount');
