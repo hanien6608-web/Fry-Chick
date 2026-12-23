@@ -4,7 +4,7 @@
    - HTML: network first, fall back to the cached page (so the site opens offline)
    - everything else: cache first, revalidate in the background (stale-while-revalidate)
    Bump CACHE when the shell changes. */
-var CACHE = 'frychick-v4';
+var CACHE = 'frychick-v5';
 
 var SHELL = [
   './',
