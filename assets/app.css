@@ -444,3 +444,10 @@ textarea:focus,input:focus,select:focus{border-color:var(--red)}
   .head .wrap{gap:8px}
   .head .nav{display:none}
 }
+
+/* breathing room between the spice toggle and the CTA on phones */
+.hero-buy + .hero-cta,.hero-buy .spice + .hero-cta{margin-top:10px}
+@media (max-width:899px){
+  .hero-cta{margin-top:12px}
+  .hero-buy{gap:10px}
+}
