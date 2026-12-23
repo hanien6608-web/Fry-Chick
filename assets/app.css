@@ -103,10 +103,15 @@ ul{margin:0;padding:0;list-style:none}
 .hero-meta i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:middle}
 
 /* ---------- marquee ---------- */
-.marquee{background:linear-gradient(90deg,var(--red-deep),var(--red),var(--red-deep));border-block:1px solid #7d1014;overflow:hidden;padding-block:10px}
+.marquee{position:relative;background:linear-gradient(90deg,#B3141B,var(--red),#B3141B);overflow:hidden;padding-block:17px 15px;border:0;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='40' viewBox='0 0 30 40' preserveAspectRatio='none'><path d='M0 8 L15 0 L30 8 L30 32 L15 40 L0 32 Z' fill='%23000'/></svg>");
+  mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='40' viewBox='0 0 30 40' preserveAspectRatio='none'><path d='M0 8 L15 0 L30 8 L30 32 L15 40 L0 32 Z' fill='%23000'/></svg>");
+  -webkit-mask-size:30px 100%;mask-size:30px 100%;
+  -webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;
+  -webkit-mask-position:center;mask-position:center}
 .marquee-track{display:flex;gap:34px;white-space:nowrap;animation:slide 26s linear infinite;font-weight:900;font-size:.9rem;color:#fff;will-change:transform}
 .marquee-track span{display:inline-flex;align-items:center;gap:34px}
-.marquee-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);opacity:.9;flex:0 0 auto}
+.marquee-track span::after{content:"✦";color:#fff;opacity:.95;font-size:.95rem;line-height:1}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
