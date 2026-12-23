@@ -187,7 +187,8 @@ ul{margin:0;padding:0;list-style:none}
 .foot a:hover{color:#fff}
 .foot .brandcol img{width:120px;margin-bottom:10px}
 .foot .brandcol p{color:var(--muted);font-size:.78rem}
-.foot-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #171314;margin-top:20px;padding-top:14px;color:#7d7472;font-size:.75rem}
+.foot-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #171314;margin-top:20px;padding-top:14px;color:#a8a09e;font-size:.75rem}
+.foot-bottom a{text-decoration:underline;text-underline-offset:2px}
 .socials{display:flex;gap:8px;margin-top:10px}
 .socials a{width:32px;height:32px;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;color:#cfc7c3}
 .socials a:hover{border-color:var(--red);color:#fff}
