@@ -73,7 +73,7 @@
             "XXL": 260
           },
           "spice": true,
-          "img": "img/trio.webp",
+          "img": "pics/p-fries2.webp",
           "badge": "٣ أحجام",
           "fit": "wide"
         },
@@ -122,35 +122,35 @@
           "name": "راب تشيكن",
           "desc": "قطع استربس ملفوفة في خبز التورتيلا مع صوص الشيدر وصوص فراى تشيكن والخس",
           "price": 145,
-          "img": "img/wrap.webp"
+          "img": "pics/p-wrap.webp"
         },
         {
           "id": "wrap-ranch",
           "name": "راب رانش",
           "desc": "قطع دجاج استربس ملفوفة في خبز التورتيلا مع الخس، صوص الرانش، والمايونيز",
           "price": 145,
-          "img": "img/wrap.webp"
+          "img": "pics/p-wrap.webp"
         },
         {
           "id": "wrap-potato-mozzaranch",
           "name": "راب بطاطس موتزارانش",
           "desc": "بطاطس ملفوفة في خبز التورتيلا مع الخس، صوص الرانش، والمايونيز",
           "price": 115,
-          "img": "img/wrap.webp"
+          "img": "pics/p-wrap.webp"
         },
         {
           "id": "wrap-potato",
           "name": "راب بطاطس",
           "desc": "بطاطس داخل خبز التورتيلا مع الخس، صوص فرايد تشيكن، وجبن الشيدر",
           "price": 95,
-          "img": "img/wrap.webp"
+          "img": "pics/p-wrap.webp"
         },
         {
           "id": "chicken-strips-sandwich",
           "name": "تشيكن استربس",
           "desc": "قطع استربس في خبز الفرنساوي مع صوص الشيدر وصوص فراى تشيكن والخس",
           "price": 150,
-          "img": "img/strips3.webp"
+          "img": "pics/p-strips3.webp"
         }
       ]
     },
@@ -165,7 +165,7 @@
           "desc": "نص متر من الدجاج المقرمش مع صوص الشيدر، صوص فراى تشيك، التركي، البيف، الخس والمايونيز",
           "price": 335,
           "spice": true,
-          "img": "img/hero.webp",
+          "img": "pics/p-hero.webp",
           "feature": true,
           "badge": "الأكثر طلبًا",
           "fit": "wide"
@@ -176,7 +176,7 @@
           "desc": "ساندوتش دجاج ضخم مع الخس، جبن شيدر، مايونيز، وتركي مدخن",
           "price": 325,
           "spice": true,
-          "img": "img/magnum.webp"
+          "img": "pics/p-magnum.webp"
         },
         {
           "id": "bomb",
@@ -184,14 +184,14 @@
           "desc": "ساندوتش دجاج مع بطاطس مقلية، مغطى بالكامل بصوص الشيدر وصوص فرايد تشيكن والباربكيو، مع بيف مدخن وموزاريلا",
           "price": 295,
           "spice": true,
-          "img": "img/bomb.webp"
+          "img": "pics/p-bomb.webp"
         },
         {
           "id": "dynamite-box",
           "name": "بوكس الديناميت",
           "desc": "٣ ساندوتشات ديناميت (اختيار من رانش / دورتوس) + فراى تشيك مع البطاطس + صوص من اختيارك",
           "price": 290,
-          "img": "img/box.webp",
+          "img": "pics/p-box.webp",
           "choice": {
             "label": "اختيار الساندوتشات",
             "options": [
@@ -230,42 +230,42 @@
           "name": "وجبة ٢ قطعة بروست",
           "desc": "قطعة ورك دجاج مقلي (فخد + دبوس)، تُقدم مع البطاطس المقلية، الخبز، وسلطة الكولسلو",
           "price": 175,
-          "img": "img/meal2.webp"
+          "img": "pics/p-meal2.webp"
         },
         {
           "id": "meal-frychick",
           "name": "وجبة فراي تشيك",
           "desc": "٤ قطع دجاج مقلي (نصف دجاجة)، تُقدم مع البطاطس المقلية، الخبز، وسلطة الكولسلو",
           "price": 265,
-          "img": "img/meal4.webp"
+          "img": "pics/p-meal4.webp"
         },
         {
           "id": "meal-family",
           "name": "وجبة عائلي",
           "desc": "٨ قطع دجاج مقلي (دجاجة كاملة)، تُقدم مع البطاطس المقلية، الخبز، وسلطة الكولسلو",
           "price": 495,
-          "img": "img/meal8.webp"
+          "img": "pics/p-meal8.webp"
         },
         {
           "id": "meal-strips",
           "name": "وجبة فراي تشيك ستربس",
           "desc": "٣ قطع دجاج استربس، تُقدم مع البطاطس المقلية، الخبز، وسلطة الكولسلو",
           "price": 165,
-          "img": "img/strips3.webp"
+          "img": "pics/p-strips3.webp"
         },
         {
           "id": "meal-family-strips",
           "name": "وجبة استربس عائلي",
           "desc": "٩ قطع دجاج استربس، تُقدم مع البطاطس المقلية، الخبز، وسلطة الكولسلو",
           "price": 395,
-          "img": "img/strips9.webp"
+          "img": "pics/p-strips9.webp"
         },
         {
           "id": "meal-kids",
           "name": "وجبة أطفال",
           "desc": "قطعة واحدة دجاج استربس، تُقدم مع البطاطس المقلية، الخبز، عصير، وكاتشب",
           "price": 115,
-          "img": "img/kids.webp"
+          "img": "pics/p-kids.webp"
         }
       ]
     },
@@ -279,35 +279,35 @@
           "name": "بطاطس",
           "desc": "",
           "price": 40,
-          "img": "img/fries.webp"
+          "img": "pics/p-fries.webp"
         },
         {
           "id": "fries-cheddar",
           "name": "بطاطس شيدر",
           "desc": "",
           "price": 75,
-          "img": "img/fries.webp"
+          "img": "pics/p-fries.webp"
         },
         {
           "id": "fries-frychick",
           "name": "بطاطس فراى تشيك",
           "desc": "بطاطس مقلية مغطاة بصوص الشيدر، صوص فراى تشيك، وصوص الرانش والتركي المدخن",
           "price": 125,
-          "img": "img/fries.webp"
+          "img": "pics/p-fries.webp"
         },
         {
           "id": "fries-chicken-ranch",
           "name": "بطاطس تشيكن رانش",
           "desc": "بطاطس مقلية مغطاة بصوص الشيدر، صوص الرانش والتركي المدخن",
           "price": 135,
-          "img": "img/fries.webp"
+          "img": "pics/p-fries.webp"
         },
         {
           "id": "fries-doritos",
           "name": "بطاطس دوريتوس",
           "desc": "بطاطس مقلية مغطاة بدوريتوس، صوص جبنة الشيدر، صوص فراى تشيك، وبيف مدخن",
           "price": 95,
-          "img": "img/fries.webp"
+          "img": "pics/p-fries.webp"
         },
         {
           "id": "mozzarella-sticks",
