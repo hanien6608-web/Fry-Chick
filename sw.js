@@ -4,7 +4,7 @@
    - HTML: network first, fall back to the cached page (so the site opens offline)
    - everything else: cache first, revalidate in the background (stale-while-revalidate)
    Bump CACHE when the shell changes. */
-var CACHE = 'fry-chick-v1';
+var CACHE = 'frychick-v3';
 
 var SHELL = [
   './',
@@ -24,13 +24,13 @@ var SHELL = [
   'manifest.webmanifest',
   'img/logo.webp',
   'img/mark.webp',
-  'img/hero.webp',
-  'img/magnum.webp',
-  'img/bomb.webp',
-  'img/box.webp',
-  'img/wrap.webp',
-  'img/trio.webp',
-  'img/meal2.webp',
+  'pics/p-hero.webp',
+  'pics/p-magnum.webp',
+  'pics/p-bomb.webp',
+  'pics/p-box.webp',
+  'pics/p-wrap.webp',
+  'pics/p-trio.webp',
+  'pics/p-meal2.webp',
   'img/meal4.webp',
   'img/meal8.webp',
   'img/strips3.webp',
