@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المنيو — فراي تشيك</title>
+<meta name="description" content="منيو فراي تشيك كامل: ٤٢ صنف من الساندوتشات والمفرقعات والوجبات والريزو والصوصات والمشروبات، بالأسعار.">
+<meta name="theme-color" content="#080707">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="menu" class="has-cartbar">
+<a class="skip" href="#main">تخطى للمحتوى</a>
+
+<header class="head">
+  <div class="wrap">
+    <div class="head-actions">
+      <a class="icon-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>
+        <span class="badge" data-cart-count hidden>0</span>
+      </a>
+      <a class="icon-btn" href="index.html" aria-label="الرئيسية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل">
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html" aria-current="page">المنيو</a>
+      <a href="offers.html">العروض</a>
+      <a href="branch.html">الفرع</a>
+      <a href="branch.html#contact">تواصل معانا</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="فراي تشيك">
+      <img src="img/logo.webp" alt="فراي تشيك" width="136" height="136" fetchpriority="high">
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="pagehead">
+    <div class="wrap">
+      <div>
+        <h1>المنيو</h1>
+        <small>٤٢ صنف · ٨ أقسام · كل الأسعار بالجنيه</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="wrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دور على أكلتك… الصاروخ، بروست، ريزو" aria-label="ابحث في المنيو">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="sections"></div>
+    <div class="empty" id="noResults" hidden>
+      <h2>مفيش حاجة بالاسم ده</h2>
+      <p>جرب كلمة تانية، أو بص على المنيو كله.</p>
+      <button class="btn btn-ghost" type="button" onclick="document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'))"><span>امسح البحث</span></button>
+    </div>
+  </div>
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div class="sum">
+    <small>السلة · <span id="barCount">0</span> صنف</small>
+    <b><span id="barTotal">0</span> <span style="color:var(--orange);font-size:.7rem">جنيه</span></b>
+  </div>
+  <a class="btn btn-red" href="cart.html"><span>إتمام الطلب</span></a>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="border:0;margin:0;padding:0">
+      <span>© ٢٠٢٦ فراي تشيك</span>
+      <span>تصميم وتطوير <a href="https://wa.me/201551455490" target="_blank" rel="noopener" style="color:var(--orange)">حنين</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

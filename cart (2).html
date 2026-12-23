@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>السلة — فراي تشيك</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080707">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="cart">
+<a class="skip" href="#main">تخطى للمحتوى</a>
+
+<header class="head">
+  <div class="wrap">
+    <div class="head-actions">
+      <a class="icon-btn" href="menu.html" aria-label="المنيو">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </a>
+    </div>
+    <nav class="nav" aria-label="التنقل">
+      <a href="index.html">الرئيسية</a>
+      <a href="menu.html">المنيو</a>
+      <a href="offers.html">العروض</a>
+      <a href="branch.html">الفرع</a>
+      <a href="branch.html#contact">تواصل معانا</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="فراي تشيك">
+      <img src="img/logo.webp" alt="فراي تشيك" width="136" height="136">
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="pagehead">
+    <div class="wrap">
+      <div><h1>السلة والطلب</h1><small>راجع طلبك وكمّل بياناتك</small></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="empty" id="cartEmpty" hidden>
+      <h2>السلة فاضية</h2>
+      <p>لسه محطتش حاجة. المنيو فيه ٤٢ صنف مستنيينك.</p>
+      <a class="btn btn-red" href="menu.html"><span>روح للمنيو</span></a>
+    </div>
+
+    <form class="cart-grid" id="checkout" hidden novalidate>
+      <div>
+        <div class="cart-list" id="cartList"></div>
+        <a class="link-more" href="menu.html" style="display:inline-block;margin-top:12px">+ زوّد حاجة تانية</a>
+      </div>
+
+      <aside class="panel" id="cartSummary">
+        <h2>ملخص الطلب</h2>
+        <div class="totals">
+          <div><span>عدد الأصناف</span><b id="sumCount">0</b></div>
+          <div><span>إجمالي الأكل</span><b><span id="sumTotal">0</span> جنيه</b></div>
+          <div class="grand"><span>الإجمالي</span><b><span id="grandTotal">0</span> جنيه</b></div>
+        </div>
+
+        <div class="note" style="margin-bottom:14px">
+          <b>مصاريف التوصيل</b> بتتحدد على التليفون حسب المنطقة. لو محتاج تعرف قبل ما تطلب، كلمنا على <a href="tel:01093913378" style="color:var(--orange)">01093913378</a>.
+        </div>
+
+        <div class="seg" role="group" aria-label="طريقة الاستلام">
+          <button type="button" data-mode="delivery" aria-pressed="true">توصيل</button>
+          <button type="button" data-mode="pickup" aria-pressed="false">استلام من الفرع</button>
+        </div>
+
+        <div class="field">
+          <label for="fName">الاسم</label>
+          <input id="fName" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+        </div>
+        <div class="field">
+          <label for="fPhone">الموبايل</label>
+          <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+          <div class="hint">هنكلمك عليه لو محتاجين نأكد حاجة</div>
+        </div>
+        <div class="field" id="addrField">
+          <label for="fAddr">العنوان</label>
+          <textarea id="fAddr" rows="2" placeholder="المنطقة، الشارع، رقم العمارة، الدور"></textarea>
+        </div>
+        <div class="field">
+          <label for="fNotes">ملاحظات</label>
+          <textarea id="fNotes" rows="2" placeholder="أي حاجة تحب نقولها للمطبخ أو للدليفري"></textarea>
+        </div>
+
+        <button class="btn btn-red btn-block btn-lg" type="submit"><span>تأكيد الطلب · <span id="payTotal">0</span> جنيه</span></button>
+        <p class="hint" style="text-align:center;margin-top:10px">الدفع كاش عند الاستلام.</p>
+      </aside>
+    </form>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="border:0;margin:0;padding:0">
+      <span>© ٢٠٢٦ فراي تشيك</span>
+      <span>تصميم وتطوير <a href="https://wa.me/201551455490" target="_blank" rel="noopener" style="color:var(--orange)">حنين</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — فراي تشيك</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<!-- login gate -->
+<div class="gate" id="gate" hidden>
+  <form class="gate-card" id="gateForm">
+    <img src="img/logo.webp" alt="فراي تشيك" width="104" height="104">
+    <h1>لوحة تحكم فراي تشيك</h1>
+    <p>اكتب كلمة السر عشان تدخل</p>
+    <label class="sr" for="pass" style="position:absolute;inset-inline-start:-999px">كلمة السر</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+    <button type="submit">دخول</button>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+    <a class="gate-back" href="index.html">‹ رجوع للموقع</a>
+  </form>
+</div>
+
+<!-- app -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <img src="img/logo.webp" alt="فراي تشيك" width="82" height="82">
+      <div><small>ADMIN</small></div>
+    </div>
+    <nav class="snav" aria-label="أقسام اللوحة">
+      <a href="#orders" data-view="orders" class="on">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> الطلبات
+        <span class="cnt" id="navNew" hidden>0</span>
+      </a>
+      <a href="#menu" data-view="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 10v9"/></svg> المنيو والأسعار
+      </a>
+      <a href="#delivery" data-view="delivery">
+        <svg viewBox="0 0 24 24"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg> مع الدليفري
+      </a>
+      <a href="#reports" data-view="reports">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 19V9M12 19V5M17 19v-7"/></svg> التقارير
+      </a>
+      <a href="#customers" data-view="customers">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg> العملاء
+      </a>
+      <a href="#settings" data-view="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/></svg> الإعدادات
+      </a>
+    </nav>
+    <div class="store-state"><i></i> حالة المتجر: مفتوح</div>
+    <div class="side-foot">
+      <div class="av">ح</div>
+      <div><b>حنين</b><small>مدير المطعم</small></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="mobile-bar">
+      <a href="#orders" data-view="orders" class="on">الطلبات</a>
+      <a href="#menu" data-view="menu">المنيو</a>
+      <a href="#reports" data-view="reports">التقارير</a>
+      <a href="#customers" data-view="customers">العملاء</a>
+      <a href="#settings" data-view="settings">الإعدادات</a>
+    </div>
+
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">الطلبات</h1>
+        <div class="date" id="todayDate">—</div>
+      </div>
+      <div class="grow"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="دور برقم الطلب أو الموبايل">
+      </div>
+      <button class="ibtn" id="refreshBtn" type="button" aria-label="تحديث">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+      </button>
+      <button class="ibtn" id="bellBtn" type="button" aria-label="التنبيهات">
+        <svg viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16l-2-3z"/><path d="M10 21h4"/></svg>
+        <span class="dot" id="bellCount" hidden>0</span>
+      </button>
+    </div>
+
+    <div class="wrap">
+      <!-- ORDERS -->
+      <section id="view-orders">
+        <div class="stats">
+          <div class="stat">
+            <div class="lbl">طلبات النهاردة</div>
+            <div class="val" id="stToday">0</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          </div>
+          <div class="stat ok">
+            <div class="lbl">إيراد النهاردة</div>
+            <div class="val" id="stRevenue">0 <small>جنيه</small></div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10z"/><path d="M9 18v-5h6v5"/></svg></div>
+          </div>
+          <div class="stat">
+            <div class="lbl">متوسط الطلب</div>
+            <div class="val" id="stAvg">0 <small>جنيه</small></div>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          </div>
+          <div class="stat warn">
+            <div class="lbl">قيد التحضير</div>
+            <div class="val" id="stActive">0</div>
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          </div>
+        </div>
+
+        <div class="filters" id="filters"></div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الطلب</th>
+                <th>العميل</th>
+                <th>العنوان</th>
+                <th>الأصناف</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="tbl-foot">
+            <span id="tblInfo">—</span>
+            <span style="color:#6b6260">اضغط على أي طلب تشوف تفاصيله</span>
+          </div>
+        </div>
+
+        <div class="empty" id="ordersEmpty" hidden>
+          <h3>مفيش طلبات لسه</h3>
+          <p>أول ما حد يطلب من الموقع، الطلب يظهر هنا فورًا. تقدر كمان تحمّل طلبات تجريبية للعرض.</p>
+          <button class="f on" type="button" id="seedBtn">تحميل طلبات تجريبية</button>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="view-menu" hidden>
+        <p style="color:#9A928E;font-size:.82rem;margin-bottom:12px">عدّل السعر أو اقفل صنف لو خلص. التغيير بيظهر على الموقع على طول.</p>
+        <div class="mg" id="mgList"></div>
+      </section>
+
+      <!-- DELIVERY -->
+      <section id="view-delivery" hidden>
+        <p style="color:#9A928E;font-size:.82rem;margin-bottom:12px">الطلبات اللي مع الدليفري دلوقتي.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>الطلب</th><th>العميل</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+            <tbody id="deliveryRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="deliveryEmpty" hidden><h3>مفيش طلبات في الطريق</h3><p>لما طلب يخرج مع الدليفري هيظهر هنا.</p></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="view-reports" hidden>
+        <div class="cards2">
+          <div class="rep">
+            <h3>الطلبات حسب الحالة</h3>
+            <div id="repStatus"></div>
+          </div>
+          <div class="rep">
+            <h3>أكتر الأصناف طلبًا</h3>
+            <div id="repItems"></div>
+          </div>
+          <div class="rep">
+            <h3>الإيراد</h3>
+            <div id="repRevenue"></div>
+          </div>
+          <div class="rep">
+            <h3>التوصيل مقابل الاستلام</h3>
+            <div id="repMode"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="view-customers" hidden>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>العميل</th><th>الموبايل</th><th>عدد الطلبات</th><th>إجمالي</th><th>آخر طلب</th></tr></thead>
+            <tbody id="custRows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="custEmpty" hidden><h3>مفيش عملاء لسه</h3><p>كل عميل يطلب، بياناته تتجمع هنا.</p></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" hidden>
+        <div class="rep" style="max-width:560px">
+          <h3>إعدادات المرحلة الأولى</h3>
+          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">مكان تخزين الطلبات</span><b id="setMode">localStorage (المتصفح)</b></div>
+          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">كلمة السر</span><b>محفوظة كبصمة SHA-256 في config.js</b></div>
+          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">رقم الدعم</span><b>01093913378</b></div>
+          <p style="color:#9A928E;font-size:.78rem;margin-top:12px;line-height:1.7">في المرحلة الجاية، الطلبات والمنيو يتحوّلوا لـ Supabase، وساعتها الطلبات تتشاف من أي جهاز، والتتبع المباشر للدليفري يشتغل.</p>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button class="sbtn" type="button" id="resetMenuBtn">رجّع أسعار المنيو الأصلية</button>
+            <button class="sbtn cancel" type="button" id="logoutBtn" style="grid-column:auto">خروج</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- order drawer -->
+<div class="drawer-bd" id="dbd"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="drawerTitle">طلب</h2>
+    <button class="x" type="button" id="drawerClose" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="alert" id="alert" role="alert">
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16l-2-3z"/></svg></span>
+  <div><b id="alertTitle">طلب جديد</b><small id="alertText">—</small></div>
+  <button class="x" type="button" id="alertClose" aria-label="إغلاق">✕</button>
+</div>
+<div class="save-flash" id="flash">تم الحفظ</div>
+
+<script src="config.js" defer></script>
+<script src="assets/data.js" defer></script>
+<script src="assets/admin.js" defer></script>
+</body>
+</html>
