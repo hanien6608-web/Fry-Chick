@@ -54,7 +54,7 @@ ul{margin:0;padding:0;list-style:none}
 .strip .sep{color:#3a3134}
 
 /* ---------- header ---------- */
-.head{position:sticky;top:0;z-index:60;background:rgba(8,7,7,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{position:sticky;top:0;z-index:60;background:#080707;border-bottom:1px solid var(--line)}
 .head .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;order:1}
 .logo img{width:112px;height:auto}
@@ -86,15 +86,27 @@ ul{margin:0;padding:0;list-style:none}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid #1b1617}
 .hero-inner{display:grid;gap:8px;align-items:center;padding-block:18px 26px}
 .hero-copy{order:1;text-align:center}
-.hero-art{order:2;position:relative;margin-inline:-18px;aspect-ratio:2.15/1;background:#0b0a0a;overflow:hidden;min-width:0}
-.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(1.06) contrast(1.03);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 86%,transparent 100%)}
+.hero-body{order:3;text-align:center;display:block}
+.hero-art{order:2;position:relative;margin-block:10px 2px;margin-inline:-18px;aspect-ratio:2.23/1;background:#0b0a0a;overflow:hidden;min-width:0}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(1.06) contrast(1.03);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
 .hero-stamp{position:absolute;top:0;inset-inline-start:0;background:var(--orange);color:#1a0d02;font-weight:900;font-size:.75rem;padding:.3rem .8rem;transform:rotate(-4deg)}
+.hero-buy{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:420px;margin:12px auto 0}
+.hero-price{display:inline-flex;align-items:baseline;gap:6px;font-weight:900;line-height:1}
+.hero-price .num{font-size:3rem;letter-spacing:-1.5px}
+.hero-price .cur{color:var(--orange);font-size:.95rem;font-weight:800}
+.spice{display:inline-flex;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;flex:0 0 auto}
+.spice button{background:#100d0e;border:0;color:#B9B0AC;font-weight:800;font-size:.85rem;padding:.5rem 1.05rem;cursor:pointer;font-family:inherit;line-height:1}
+.spice button[aria-pressed="true"]{background:linear-gradient(180deg,var(--red-hot),var(--red-deep));color:#fff}
+.hero-cta{display:flex;gap:10px;margin-top:14px}
+.hero-cta .btn{flex:1 1 auto;min-width:0}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;color:var(--muted);font-size:.8rem}
+.hero-meta i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:middle}
 
 /* ---------- marquee ---------- */
-.marquee{background:linear-gradient(90deg,var(--red-deep),var(--red),var(--red-deep));border-block:1px solid #7d1014;overflow:hidden;padding-block:9px}
+.marquee{background:linear-gradient(90deg,var(--red-deep),var(--red),var(--red-deep));border-block:1px solid #7d1014;overflow:hidden;padding-block:10px}
 .marquee-track{display:flex;gap:34px;white-space:nowrap;animation:slide 26s linear infinite;font-weight:900;font-size:.9rem;color:#fff;will-change:transform}
 .marquee-track span{display:inline-flex;align-items:center;gap:34px}
-.marquee-track span::after{content:"◆";color:#000;opacity:.35;font-size:.7rem}
+.marquee-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange);opacity:.9;flex:0 0 auto}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
@@ -110,12 +122,12 @@ ul{margin:0;padding:0;list-style:none}
 @media (min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- product cards ---------- */
-.grid{display:grid;gap:10px;grid-template-columns:1fr}
-.card{background:linear-gradient(180deg,#151112,#0c0a0b);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:row;align-items:stretch;position:relative;transition:.2s}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,#151112,#0c0a0b);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;align-items:stretch;position:relative;transition:.2s}
 .card:hover{border-color:#4a3c40;transform:translateY(-2px)}
-.card-media{position:relative;flex:0 0 auto;width:104px;background:#0b0a0a;overflow:hidden;border-inline-end:1px solid var(--line)}
+.card-media{position:relative;flex:0 0 auto;width:100%;aspect-ratio:5/3;background:#0b0a0a;overflow:hidden;border-bottom:1px solid var(--line)}
 .card-media img{width:100%;height:100%;object-fit:cover;display:block}
-.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 55%);pointer-events:none}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.42));pointer-events:none}
 .card-tag{position:absolute;top:8px;inset-inline-end:8px;background:rgba(211,32,39,.94);color:#fff;font-size:.68rem;font-weight:700;padding:.18rem .5rem;border-radius:2px}
 .card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .card-body h3{font-size:1rem}
@@ -151,7 +163,7 @@ ul{margin:0;padding:0;list-style:none}
 .allmenu .num{font-size:2rem;font-weight:900;color:var(--red);line-height:1}
 
 /* ---------- categories ---------- */
-.cats{display:grid;gap:8px;grid-template-columns:1fr}
+.cats{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
 .cat{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#131011,#0b0909);border:1px solid var(--line);border-radius:4px;padding:12px 14px;transition:.18s}
 .cat:hover{border-color:var(--red);background:#170f10}
 .cat .ico{width:34px;height:34px;display:grid;place-items:center;background:#1d1416;border:1px solid #332427;border-radius:3px;color:var(--orange);flex:0 0 auto}
@@ -397,9 +409,11 @@ textarea:focus,input:focus,select:focus{border-color:var(--red)}
   .nav{display:flex}
   .head .wrap{min-height:76px}
   .logo img{width:136px}
-  .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:26px;padding-block:34px 40px}
-  .hero-copy{order:1;text-align:start}
-  .hero-art{order:2;margin-inline:0;aspect-ratio:3/1;border-radius:10px;border:1px solid var(--line)}
+  .hero-inner{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"copy art" "body art";align-items:start;gap:8px 26px;padding-block:34px 40px}
+  .hero-copy{order:1;text-align:start;grid-area:copy}
+  .hero-body{grid-area:body;text-align:start;margin-top:6px}
+  .hero-art{grid-area:art;align-self:center;margin-block:0}
+  .hero-art{order:2;margin-inline:0;aspect-ratio:2.23/1;border-radius:10px;border:1px solid var(--line)}
   .hero-art img{-webkit-mask-image:none;mask-image:none}
   .hero p.lead{margin-inline:0}
   .hero-buy{justify-content:flex-start}
@@ -431,13 +445,16 @@ textarea:focus,input:focus,select:focus{border-color:var(--red)}
 
 /* desktop hero buy row: price above spice, no overlap */
 @media (min-width:900px){
-  .hero-buy{flex-direction:column;align-items:flex-start;gap:18px}
+  .hero-buy{flex-direction:column;align-items:flex-start;gap:14px;max-width:none;margin:14px 0 0}
+  .hero-cta .btn{flex:0 0 auto}
+  .hero-cta{justify-content:flex-start}
   .hero-price{align-items:baseline}
 }
 
 /* header: logo right, icons grouped tight on the far side, nav centred */
 .head .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between}
 .head .logo{flex:0 0 auto;order:0}
+.head .logo img{mix-blend-mode:lighten}
 .head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-inline-start:0}
 .head .nav{flex:1 1 auto;justify-content:center}
 @media (max-width:859px){
@@ -448,6 +465,40 @@ textarea:focus,input:focus,select:focus{border-color:var(--red)}
 /* breathing room between the spice toggle and the CTA on phones */
 .hero-buy + .hero-cta,.hero-buy .spice + .hero-cta{margin-top:10px}
 @media (max-width:899px){
+  .hero-buy{flex-direction:row;align-items:center;justify-content:space-between;width:100%;max-width:420px;margin-inline:auto}
+  .hero-cta{justify-content:center}
+  .hero-price{order:0}
+  .hero-buy .spice{order:1}
+}
+@media (max-width:899px){
   .hero-cta{margin-top:12px}
   .hero-buy{gap:10px}
+}
+
+
+/* ---------- home: horizontal best sellers + category chips ---------- */
+.hscroll{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 0 6px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .card{flex:0 0 66%;max-width:250px;scroll-snap-align:start}
+@media(min-width:640px){.hscroll .card{flex:0 0 240px}}
+
+.chips{display:flex;gap:8px;overflow-x:auto;margin:16px 0 0;padding:0 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#131011;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--white);font-weight:800;font-size:.85rem;white-space:nowrap;transition:.16s}
+.chip:hover{border-color:var(--red);background:#170f10}
+.chip .ico{display:grid;place-items:center;color:var(--orange);width:18px;height:18px}
+.chip .ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more-row{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* home cards inside the scroller: tighter type so a 214px card reads like the mockup */
+.hscroll .card-body{padding:9px 10px 10px;gap:4px}
+.hscroll .card-body h3{font-size:.95rem;line-height:1.25}
+.hscroll .card-body p{font-size:.72rem;line-height:1.45;-webkit-line-clamp:2}
+.hscroll .card-foot{padding-top:4px}
+.hscroll .price{font-size:1.1rem}
+.hscroll .add{width:30px;height:30px;font-size:1rem}
+/* hero CTA row on phones: red action on one line, secondary tucked beside it */
+@media (max-width:899px){
+  .hero-cta .btn{font-size:.92rem;padding:.9rem .7rem;white-space:nowrap}
+  .hero-cta .btn-ghost{flex:0 0 auto;padding-inline:1rem}
 }
