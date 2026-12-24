@@ -4,7 +4,7 @@
    - HTML: network first, fall back to the cached page (so the site opens offline)
    - everything else: cache first, revalidate in the background (stale-while-revalidate)
    Bump CACHE when the shell changes. */
-var CACHE = 'frychick-v6';
+var CACHE = 'frychick-v7';
 
 var SHELL = [
   './',
@@ -18,6 +18,10 @@ var SHELL = [
   'assets/fonts.css',
   'assets/data.js',
   'assets/site.js',
+  'config.js',
+  'driver.html',
+  'assets/driver.css',
+  'assets/driver.js',
   'assets/fonts/cairo-arabic.woff2',
   'assets/fonts/cairo-latin.woff2',
   'data/menu.json',
@@ -66,6 +70,9 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  /* اللوحة مش بتتكاش: عايزينها تفتح بآخر نسخة على طول */
+  if (url.pathname.indexOf('admin.html') > -1 || /assets\/admin\.(js|css)$/.test(url.pathname)) return;
 
   var isPage = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') > -1;
 

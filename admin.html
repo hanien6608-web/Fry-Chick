@@ -198,16 +198,29 @@
 
       <!-- SETTINGS -->
       <section id="view-settings" hidden>
-        <div class="rep" style="max-width:560px">
-          <h3>إعدادات المرحلة الأولى</h3>
-          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">مكان تخزين الطلبات</span><b id="setMode">localStorage (المتصفح)</b></div>
-          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">كلمة السر</span><b>محفوظة كبصمة SHA-256 في config.js</b></div>
-          <div class="kv" style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">رقم الدعم</span><b>01093913378</b></div>
-          <p style="color:#9A928E;font-size:.78rem;margin-top:12px;line-height:1.7">في المرحلة الجاية، الطلبات والمنيو يتحوّلوا لـ Supabase، وساعتها الطلبات تتشاف من أي جهاز، والتتبع المباشر للدليفري يشتغل.</p>
+        <div class="rep" style="max-width:640px">
+          <h3>حالة النظام</h3>
+          <div class="kv" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">مكان تخزين الطلبات</span><b id="setMode">—</b></div>
+          <div class="kv" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">السيرفر</span><b id="setApi" dir="ltr">—</b></div>
+          <div class="kv" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">كلمة السر</span><b id="setPass">—</b></div>
+          <div class="kv" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #161112;font-size:.83rem"><span style="color:#9A928E">رقم الدعم</span><b>01093913378</b></div>
+          <p id="setNote" style="color:#9A928E;font-size:.78rem;margin-top:12px;line-height:1.7">—</p>
           <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
             <button class="sbtn" type="button" id="resetMenuBtn">رجّع أسعار المنيو الأصلية</button>
+            <button class="sbtn" type="button" id="clearDemoBtn">امسح الطلبات التجريبية</button>
             <button class="sbtn cancel" type="button" id="logoutBtn" style="grid-column:auto">خروج</button>
           </div>
+        </div>
+
+        <div class="rep" style="max-width:640px;margin-top:12px" id="driversCard" hidden>
+          <h3>الدليفري والتتبع المباشر</h3>
+          <p style="color:#9A928E;font-size:.78rem;margin-bottom:10px;line-height:1.7">ضيف اسم الدليفري، وابعتله اللينك على واتساب. يفتحه على موبايله ويسيبه مفتوح، وموقعه يتبعت للعميل طول ما الصفحة مفتوحة.</p>
+          <div id="driversList"></div>
+          <form class="drv-form" id="addDriverForm">
+            <input id="drvName" type="text" placeholder="اسم الدليفري" aria-label="اسم الدليفري">
+            <input id="drvPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx (اختياري)" aria-label="موبايل الدليفري">
+            <button class="sbtn on" type="submit">ضيف</button>
+          </form>
         </div>
       </section>
     </div>

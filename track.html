@@ -50,58 +50,18 @@
     <div id="fresh" hidden class="note" style="margin-top:16px;border-color:#2FA95F;background:#0c1a12">
       <b style="color:#4ADE80">طلبك اتسجل على الجهاز ده</b> — لسه ماوصلش للمطعم. كلمنا على <a href="tel:01093913378" style="color:#4ADE80;text-decoration:underline">01093913378</a> نأكد الطلب ونبدأ نحضّره.
     </div>
-    <div class="note" style="margin-top:12px">
+    <div class="note" id="localNote" style="margin-top:12px">
       الحالة دي محفوظة على الجهاز ده، والمطعم مش شايف الطلب لحد ما تكلمنا وتأكده على <a href="tel:01093913378" style="color:var(--orange);text-decoration:underline">01093913378</a>.
     </div>
 
     <div class="track-grid">
       <div>
-        <div class="map">
-          <svg viewBox="0 0 800 550" role="img" aria-label="خريطة توضيحية من الفرع لعنوانك">
-            <rect width="800" height="550" fill="#0a0d0b"/>
-            <g fill="#111614" stroke="#1a201d" stroke-width="1">
-              <rect x="20" y="20" width="180" height="120" rx="4"/>
-              <rect x="240" y="20" width="150" height="90" rx="4"/>
-              <rect x="430" y="20" width="160" height="120" rx="4"/>
-              <rect x="630" y="20" width="150" height="90" rx="4"/>
-              <rect x="20" y="200" width="130" height="150" rx="4"/>
-              <rect x="200" y="180" width="170" height="110" rx="4"/>
-              <rect x="420" y="190" width="120" height="130" rx="4"/>
-              <rect x="590" y="170" width="190" height="150" rx="4"/>
-              <rect x="20" y="400" width="160" height="120" rx="4"/>
-              <rect x="230" y="380" width="140" height="140" rx="4"/>
-              <rect x="420" y="390" width="150" height="130" rx="4"/>
-              <rect x="610" y="380" width="170" height="140" rx="4"/>
-            </g>
-            <g stroke="#1d2422" stroke-width="18" stroke-linecap="square">
-              <path d="M0 165 H800"/><path d="M0 365 H800"/><path d="M215 0 V550"/><path d="M405 0 V550"/><path d="M600 0 V550"/>
-            </g>
-            <g stroke="#2a3330" stroke-width="1.5" stroke-dasharray="10 14">
-              <path d="M0 165 H800"/><path d="M0 365 H800"/><path d="M215 0 V550"/><path d="M405 0 V550"/><path d="M600 0 V550"/>
-            </g>
-            <path id="route" d="M405 470 L405 365 L600 365 L600 165 L520 165" fill="none" stroke="#D32027" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/>
-            <path d="M405 470 L405 365 L600 365 L600 165 L520 165" fill="none" stroke="#FF5A5F" stroke-width="3" stroke-dasharray="14 18" stroke-linecap="round">
-              <animate attributeName="stroke-dashoffset" from="64" to="0" dur="1.1s" repeatCount="indefinite"/>
-            </path>
-            <circle cx="520" cy="165" r="26" fill="#D32027" opacity=".16">
-              <animate attributeName="r" values="18;32;18" dur="2.4s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="520" cy="165" r="9" fill="#fff" stroke="#D32027" stroke-width="4"/>
-            <g transform="translate(405,470)">
-              <circle r="20" fill="#FD6B16" opacity=".18"/>
-              <circle r="11" fill="#FD6B16"/>
-              <path d="M-4 -3 h8 v7 l-4 4 -4 -4 z" fill="#20100a"/>
-            </g>
-            <text x="524" y="140" fill="#e9e2de" font-size="17" font-family="Cairo,sans-serif">عنوانك</text>
-            <text x="352" y="512" fill="#e9e2de" font-size="17" font-family="Cairo,sans-serif">الفرع</text>
-            <text x="620" y="352" fill="#5d6663" font-size="15" font-family="Cairo,sans-serif">شارع ٩</text>
-            <text x="60" y="158" fill="#5d6663" font-size="15" font-family="Cairo,sans-serif">بنزينة شل</text>
-          </svg>
-          <span class="map-note">خريطة توضيحية</span>
+        <div class="map" id="liveMap">
+          <span class="map-note is-live" id="mapNote" hidden>مباشر</span>
           <div class="map-legend">
-            <span><i style="background:#FD6B16"></i> الفرع</span>
-            <span><i style="background:#D32027"></i> عنوانك</span>
-            <span style="color:#7d7472">التتبع المباشر قريب</span>
+            <span><i style="background:#FD6B16"></i> الدليفري</span>
+            <span><i style="background:#D32027"></i> الفرع</span>
+            <span id="mapStatus" style="color:#7d7472">التتبع يشتغل لما طلبك يخرج مع الدليفري</span>
           </div>
         </div>
 
@@ -154,6 +114,7 @@
   </div>
 </footer>
 
+<script src="config.js" defer></script>
 <script src="assets/data.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
