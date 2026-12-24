@@ -1,0 +1,17 @@
+{
+  "name": "fry-chick-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FRY CHICK backend — Neon Postgres + Vercel functions",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "gen": "node scripts/gen-menu.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
