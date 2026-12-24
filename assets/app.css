@@ -508,3 +508,21 @@ textarea:focus,input:focus,select:focus{border-color:var(--red)}
   .hero-cta .btn{font-size:.92rem;padding:.9rem .7rem;white-space:nowrap}
   .hero-cta .btn-ghost{flex:0 0 auto;padding-inline:1rem}
 }
+
+/* ---- التتبع المباشر (الخريطة) ---- */
+.map-tiles{position:absolute;inset:0;overflow:hidden;background:#0b0d0c}
+.map-tiles img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none;user-select:none;
+  filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.95) saturate(.55)}
+.map-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;
+  color:#8f8783;font-size:.8rem;line-height:1.7;z-index:1;
+  background:radial-gradient(circle at 50% 45%,rgba(11,13,12,.7),rgba(11,13,12,.96))}
+.map-pin{position:absolute;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.map-pin--driver{width:20px;height:20px;border-radius:50%;background:var(--orange);border:3px solid #fff;
+  box-shadow:0 0 0 7px rgba(253,107,22,.22);transition:left .7s ease,top .7s ease}
+.map-pin--driver.is-stale{background:#6b6260;border-color:#b9b0ac;box-shadow:0 0 0 6px rgba(107,98,96,.18);transition:none}
+.map-pin--branch{width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #fff;
+  box-shadow:0 0 0 5px rgba(211,32,39,.22)}
+.map-credit{position:absolute;bottom:2px;inset-inline-end:6px;z-index:3;font-size:.5rem;color:#9aa09d;
+  background:rgba(8,7,7,.55);padding:1px 4px;border-radius:3px}
+.map-note.is-live{background:rgba(47,169,95,.92)}
+.map-note.is-stale{background:rgba(107,98,96,.95)}

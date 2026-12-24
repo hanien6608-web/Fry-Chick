@@ -1,0 +1,64 @@
+/* FRY CHICK — صفحة الدليفري */
+:root{
+  --red:#D32027;--red-hot:#EE2B32;--red-deep:#A5141A;
+  --orange:#FD6B16;--bg:#080707;--line:#241b1d;--line-2:#3a2d30;
+  --txt:#F2ECE9;--muted:#9A928E;--green:#4ADE80;--r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 80% at 50% 0%,#160b0c 0%,var(--bg) 55%);
+  color:var(--txt);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;
+}
+.dhead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dhead img{border-radius:8px}
+.dhead-txt{flex:1;line-height:1.25}
+.dhead-txt b{font-size:1rem;font-weight:900}
+.dhead-txt small{display:block;color:var(--muted);font-size:.72rem}
+.dbadge{font-size:.68rem;font-weight:800;padding:.28rem .6rem;border-radius:20px;border:1px solid var(--line-2);color:var(--muted)}
+.dbadge.on{color:#062b14;background:var(--green);border-color:var(--green)}
+.dbadge.warn{color:#2a1c00;background:#FFD24A;border-color:#FFD24A}
+.dbadge.err{color:#FF8A8A;border-color:#4a1a1d;background:#1a0b0d}
+
+.dmain{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:640px;width:100%;margin:0 auto}
+.dloading{color:var(--muted);font-size:.85rem;text-align:center;padding:40px 0}
+
+.dcard{background:linear-gradient(180deg,#141010,#0b0909);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.dcard h2{font-size:.95rem;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dcard h2 span{color:var(--orange);font-weight:900}
+.dnum{font-size:1.35rem;font-weight:900;letter-spacing:.02em}
+.drow{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;padding:7px 0;border-bottom:1px solid #171214}
+.drow:last-child{border-bottom:0}
+.drow span{color:var(--muted)}
+.drow b{text-align:end;font-weight:700}
+.ditems{display:grid;gap:5px;font-size:.83rem;color:#CFC7C3;margin:4px 0 8px}
+.ditems div{display:flex;justify-content:space-between;gap:10px}
+
+.dacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dacts a{
+  display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  padding:.7rem .6rem;border-radius:8px;font-size:.82rem;font-weight:800;border:1px solid var(--line-2);color:var(--txt);background:#100c0d;
+}
+.dacts a.primary{background:linear-gradient(180deg,var(--red-hot),var(--red-deep));border-color:var(--red-hot);color:#fff}
+
+#startBtn{
+  width:100%;border:0;border-radius:10px;padding:1rem;font-family:inherit;font-size:1rem;font-weight:900;
+  background:linear-gradient(180deg,var(--red-hot),var(--red-deep));color:#fff;cursor:pointer;
+  box-shadow:0 8px 24px -10px rgba(238,43,50,.8);
+}
+#startBtn:disabled{opacity:.5;box-shadow:none}
+#startBtn.stop{background:#1a1416;color:#FF8A8A;border:1px solid #4a1a1d;box-shadow:none}
+
+.dstatus{text-align:center;font-size:.82rem;color:var(--muted);min-height:1.4em;margin:0}
+.dstatus.ok{color:var(--green)}
+.dstatus.err{color:#FF8A8A}
+
+.dwarn{background:#1a1206;border:1px solid #4a3a11;border-radius:var(--r);padding:12px;font-size:.78rem;line-height:1.8;color:#FFD79A}
+.dwarn b{color:#FFD24A}
+.dempty{text-align:center;padding:26px 14px;color:var(--muted);font-size:.86rem;line-height:1.8}
+.dempty b{display:block;color:var(--txt);font-size:1rem;margin-bottom:6px}
+.dfoot{padding:14px 16px;text-align:center;color:#5d5553;font-size:.68rem}
+.dpulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:6px;animation:dp 1.6s infinite}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.25}}
+@media (max-width:360px){.dacts{grid-template-columns:1fr}}

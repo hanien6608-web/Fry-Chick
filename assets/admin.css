@@ -181,3 +181,13 @@ tbody tr:last-child td{border-bottom:0}
 
 /* the gate must actually hide once logged in (class display beats [hidden]) */
 .gate[hidden]{display:none!important}
+
+/* ---- الدليفري (إعدادات + درج الطلب) ---- */
+.sbtn.mini{padding:.28rem .5rem;font-size:.7rem;font-weight:700}
+.drv-sel{width:100%;margin-top:8px;background:#0c0a0b;border:1px solid var(--line-2);border-radius:5px;color:#fff;font-family:inherit;font-size:.82rem;padding:.45rem .55rem}
+.drv-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
+.drv-form input{background:#0c0a0b;border:1px solid var(--line-2);border-radius:5px;color:#fff;font-family:inherit;font-size:.82rem;padding:.45rem .6rem;width:100%}
+.drv-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #161112;font-size:.82rem}
+.drv-row:last-child{border-bottom:0}
+.drv-row small{display:block;color:var(--muted);font-size:.7rem;font-weight:400;margin-top:2px}
+@media (max-width:640px){.drv-form{grid-template-columns:1fr}.drv-row{grid-template-columns:1fr auto}}

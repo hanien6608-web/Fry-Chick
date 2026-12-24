@@ -600,68 +600,339 @@
       if (!/^01[0-9]{9}$/.test(phone)) { toast('رقم الموبايل لازم ١١ رقم ويبدأ بـ 01'); $('#fPhone').focus(); return; }
       if (mode === 'delivery' && address.length < 8) { toast('اكتب العنوان بالتفصيل'); $('#fAddr').focus(); return; }
 
+      var btn = $('button[type=submit]', formWrap);
+      if (btn) { btn.disabled = true; }
       S.orders.create({
         mode: mode,
         customer: { name: name, phone: phone, address: mode === 'delivery' ? address : '', notes: notes }
       }).then(function (order) {
-        location.href = 'track.html?order=' + order.id + '&new=1';
+        var url = 'track.html?order=' + encodeURIComponent(order.number || order.code || order.id) + '&new=1';
+        if (order.token) url += '&t=' + encodeURIComponent(order.token);
+        location.href = url;
+      }).catch(function (err) {
+        if (btn) { btn.disabled = false; }
+        toast(err && err.message ? err.message : 'مش عارفين نبعت الطلب. جرب تاني أو كلمنا.');
       });
     });
   }
 
-  function pageTrack() {
-    var params = new URLSearchParams(location.search);
-    var id = params.get('order');
-    var host = $('#trackBody');
+  /* ---------- خريطة التتبع المباشر ---------------------------------------
+     مفيش مكتبة خرائط: صور مربعات OpenStreetMap بتتحط بإحداثيات Web Mercator،
+     والدليفري نقطة بتتحرك. لو الصور مش جات (نت ضعيف) الخريطة تفضل غامقة
+     والنقطة تبان — مش بنكسر الصفحة. */
+  var TILE = 256, ZOOM = 16;
+  var OSM = 'https://tile.openstreetmap.org/';
 
-    function find() {
-      if (id) return S.orders.get(id);
-      return S.orders.list().then(function (list) { return list[0] || null; });
+  function project(lat, lng, z) {
+    var scale = TILE * Math.pow(2, z);
+    var clamped = Math.max(-85, Math.min(85, lat));
+    var sin = Math.sin(clamped * Math.PI / 180);
+    return {
+      x: (lng + 180) / 360 * scale,
+      y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale
+    };
+  }
+
+  function LiveMap(host) {
+    if (!host) return null;
+
+    var tiles = document.createElement('div');
+    tiles.className = 'map-tiles';
+    var msg = document.createElement('div');
+    msg.className = 'map-msg';
+    var credit = document.createElement('span');
+    credit.className = 'map-credit';
+    credit.textContent = '© OpenStreetMap';
+    var driverPin = document.createElement('span');
+    driverPin.className = 'map-pin map-pin--driver';
+    driverPin.hidden = true;
+    var branchPin = document.createElement('span');
+    branchPin.className = 'map-pin map-pin--branch';
+    branchPin.hidden = true;
+
+    host.appendChild(tiles);
+    host.appendChild(driverPin);
+    host.appendChild(branchPin);
+    host.appendChild(credit);
+    host.appendChild(msg);
+
+    var center = null, have = {}, branch = null, last = null;
+
+    function size() { return { w: host.clientWidth || 0, h: host.clientHeight || 0 }; }
+
+    function place() {
+      var s = size();
+      if (!center || !s.w) return;
+      var c = project(center.lat, center.lng, ZOOM);
+      var ox = c.x - s.w / 2, oy = c.y - s.h / 2;
+      if (last) {
+        var d = project(last.lat, last.lng, ZOOM);
+        driverPin.hidden = false;
+        driverPin.style.left = (d.x - ox) + 'px';
+        driverPin.style.top = (d.y - oy) + 'px';
+      }
+      if (branch) {
+        var b = project(branch.lat, branch.lng, ZOOM);
+        branchPin.hidden = false;
+        branchPin.style.left = (b.x - ox) + 'px';
+        branchPin.style.top = (b.y - oy) + 'px';
+      }
     }
 
-    find().then(function (order) {
-      if (!order) {
-        host.innerHTML = '<div class="empty"><h2>مفيش طلب نتابعه</h2><p>لو لسه طلبت، اطلب من المنيو وهنعرضلك حالة الطلب هنا.</p><a class="btn btn-red" href="menu.html"><span>روح للمنيو</span></a></div>';
-        return;
+    function render() {
+      var s = size();
+      if (!s.w || !s.h || !center) return;
+      var c = project(center.lat, center.lng, ZOOM);
+      var ox = c.x - s.w / 2, oy = c.y - s.h / 2;
+      var x0 = Math.floor(ox / TILE), x1 = Math.floor((ox + s.w) / TILE);
+      var y0 = Math.floor(oy / TILE), y1 = Math.floor((oy + s.h) / TILE);
+      var want = {};
+
+      for (var tx = x0; tx <= x1; tx++) {
+        for (var ty = y0; ty <= y1; ty++) {
+          var key = tx + '/' + ty;
+          want[key] = 1;
+          var img = have[key];
+          if (!img) {
+            img = document.createElement('img');
+            img.alt = '';
+            img.width = TILE;
+            img.height = TILE;
+            img.decoding = 'async';
+            img.src = OSM + ZOOM + '/' + tx + '/' + ty + '.png';
+            tiles.appendChild(img);
+            have[key] = img;
+          }
+          img.style.left = Math.round(tx * TILE - ox) + 'px';
+          img.style.top = Math.round(ty * TILE - oy) + 'px';
+        }
       }
-      document.title = 'طلب ' + order.code + ' — فراي تشيك';
-      $('#orderCode').textContent = order.code;
-      $('#orderDate').textContent = new Date(order.createdAt).toLocaleString('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+      Object.keys(have).forEach(function (k) {
+        if (want[k]) return;
+        if (have[k].parentNode) have[k].parentNode.removeChild(have[k]);
+        delete have[k];
+      });
+      place();
+    }
 
-      if (params.get('new') === '1') $('#fresh').hidden = false;
+    function recenter(lat, lng) { center = { lat: lat, lng: lng }; render(); }
 
-      var steps = [
-        { k: 'جديد', t: 'الطلب اتسجل', d: 'مستني تأكيد المطعم على التليفون' },
-        { k: 'في المطبخ', t: 'في المطبخ', d: 'بيتحضّر دلوقتي' },
-        { k: 'مع الدليفري', t: 'مع الدليفري', d: 'الطلب في الطريق' },
-        { k: 'تم التوصيل', t: 'تم التوصيل', d: 'بالهنا والشفا' }
-      ];
-      var idx = steps.map(function (s) { return s.k; }).indexOf(order.status);
-      var cancelled = order.status === 'ملغي';
+    return {
+      setBranch: function (b) { branch = b || null; place(); },
+      setDriver: function (fix) {
+        if (!fix) { driverPin.hidden = true; last = null; return; }
+        last = fix;
+        if (!center) { recenter(fix.lat, fix.lng); return; }
+        var s = size();
+        if (!s.w) return;
+        var c = project(center.lat, center.lng, ZOOM);
+        var p = project(fix.lat, fix.lng, ZOOM);
+        var x = p.x - (c.x - s.w / 2), y = p.y - (c.y - s.h / 2);
+        if (x < s.w * 0.22 || x > s.w * 0.78 || y < s.h * 0.22 || y > s.h * 0.78) {
+          recenter(fix.lat, fix.lng);
+        } else {
+          place();
+        }
+      },
+      dim: function (on) { driverPin.classList.toggle('is-stale', !!on); },
+      message: function (text) {
+        if (!text) { msg.hidden = true; msg.textContent = ''; return; }
+        msg.hidden = false;
+        msg.textContent = text;
+      },
+      refresh: function () { render(); }
+    };
+  }
 
+  /* ---------- صفحة تتبع الطلب -------------------------------------------- */
+  function pageTrack() {
+    var params = new URLSearchParams(location.search);
+    var ref = params.get('order');
+    var token = params.get('t');
+    var host = $('#trackBody');
+    var map = LiveMap($('#liveMap'));
+    var branch = (window.FC_CONFIG || {}).BRANCH;
+    if (map && branch) map.setBranch(branch);
+
+    var current = null;
+    var timer = null;
+    var tickTimer = null;
+
+    var STEPS = [
+      { k: 'جديد', t: 'الطلب اتسجل', d: 'مستني تأكيد المطعم على التليفون' },
+      { k: 'في المطبخ', t: 'في المطبخ', d: 'بيتحضّر دلوقتي' },
+      { k: 'مع الدليفري', t: 'مع الدليفري', d: 'الطلب في الطريق' },
+      { k: 'تم التوصيل', t: 'تم التوصيل', d: 'بالهنا والشفا' }
+    ];
+    var PILL = { 'جديد': 'st-new', 'في المطبخ': 'st-kitchen', 'مع الدليفري': 'st-delivery', 'تم التوصيل': 'st-done', 'ملغي': 'st-cancel' };
+
+    function timeOf(iso) {
+      return new Date(iso).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function paintStatus(status, history) {
+      var idx = STEPS.map(function (s) { return s.k; }).indexOf(status);
+      var cancelled = status === 'ملغي';
       var tl = $('#timeline');
+      if (!tl) return;
+
       if (cancelled) {
         tl.innerHTML = '<div class="tl now"><h4>الطلب اتلغى</h4><p>لو ده مش متوقع، كلمنا على 01093913378</p></div>';
       } else {
-        tl.innerHTML = steps.map(function (s, i) {
+        tl.innerHTML = STEPS.map(function (s, i) {
           var cls = i < idx ? 'done' : (i === idx ? 'now' : '');
           var stamp = '';
-          (order.history || []).forEach(function (h) {
-            if (h.status === s.k) stamp = new Date(h.at).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+          (history || []).forEach(function (h) {
+            if (h.status === s.k) stamp = timeOf(h.at);
           });
           return '<div class="tl ' + cls + '"><h4>' + s.t + '</h4><p>' + (stamp ? stamp + ' · ' : '') + s.d + '</p></div>';
         }).join('');
       }
 
       var pill = $('#statusPill');
-      var map = { 'جديد': 'st-new', 'في المطبخ': 'st-kitchen', 'مع الدليفري': 'st-delivery', 'تم التوصيل': 'st-done', 'ملغي': 'st-cancel' };
-      pill.className = 'status-pill ' + (map[order.status] || 'st-new');
-      pill.textContent = order.status;
+      if (pill) {
+        pill.className = 'status-pill ' + (PILL[status] || 'st-new');
+        pill.textContent = status;
+      }
+    }
 
-      /* elapsed time instead of a promised ETA */
-      var mins = Math.max(0, Math.round((Date.now() - new Date(order.createdAt).getTime()) / 60000));
-      $('#elapsed').textContent = mins < 60 ? mins : Math.floor(mins / 60) + ':' + ('0' + (mins % 60)).slice(-2);
-      $('#elapsedUnit').textContent = mins < 60 ? 'دقيقة من الطلب' : 'ساعة من الطلب';
+    function paintElapsed() {
+      if (!current) return;
+      var mins = Math.max(0, Math.round((Date.now() - new Date(current.createdAt).getTime()) / 60000));
+      var e = $('#elapsed'), u = $('#elapsedUnit');
+      if (!e) return;
+      e.textContent = mins < 60 ? mins : Math.floor(mins / 60) + ':' + ('0' + (mins % 60)).slice(-2);
+      if (u) u.textContent = mins < 60 ? 'دقيقة من الطلب' : 'ساعة من الطلب';
+    }
+
+    function paintDriver(live) {
+      if (!map) return;
+      var note = $('#mapNote');
+      var statusEl = $('#mapStatus');
+      var status = live ? live.status : (current && current.status);
+      var driver = live ? live.driver : null;
+
+      if (status === 'تم التوصيل') {
+        if (note) { note.hidden = true; }
+        map.setDriver(null);
+        map.message('الطلب وصل · بالهنا والشفا');
+        if (statusEl) statusEl.textContent = 'خلص';
+        return;
+      }
+      if (status === 'ملغي') {
+        if (note) { note.hidden = true; }
+        map.setDriver(null);
+        map.message('الطلب ملغي');
+        if (statusEl) statusEl.textContent = '—';
+        return;
+      }
+
+      if (!driver) {
+        map.setDriver(null);
+        if (note) note.hidden = true;
+        if (status === 'مع الدليفري') {
+          map.message('الدليفري في الطريق — التتبع يبدأ لما يفتح اللينك');
+          if (statusEl) statusEl.textContent = 'مستنيين موقع الدليفري';
+        } else {
+          map.message('التتبع المباشر يشتغل لما طلبك يخرج مع الدليفري');
+          if (statusEl) statusEl.textContent = 'لسه في المطبخ';
+        }
+        return;
+      }
+
+      map.message('');
+      map.setDriver(driver);
+      map.dim(driver.stale);
+
+      if (statusEl) {
+        statusEl.textContent = driver.name ? ('الدليفري: ' + driver.name) : 'موقع الدليفري';
+      }
+      if (note) {
+        note.hidden = false;
+        var secs = Math.max(0, Math.round(driver.ageSeconds || 0));
+        if (driver.stale) {
+          note.className = 'map-note is-stale';
+          note.textContent = secs < 120
+            ? ('آخر تحديث قبل ' + secs + ' ثانية')
+            : ('آخر تحديث قبل ' + Math.round(secs / 60) + ' دقيقة');
+        } else {
+          note.className = 'map-note is-live';
+          note.textContent = 'مباشر';
+        }
+      }
+    }
+
+    function poll() {
+      if (!current) return;
+      if (current.status === 'تم التوصيل' || current.status === 'ملغي') return;
+      S.orders.live(current.number || current.code, token || undefined).then(function (live) {
+        if (!live) return;
+        var changed = live.status !== current.status;
+        current.status = live.status;
+        if (changed) paintStatus(live.status, live.history);
+        paintDriver(live);
+        if (live.status === 'تم التوصيل' || live.status === 'ملغي') stopPolling();
+      }).catch(function () {
+        if (map) map.message('النت واقع — بنحاول تاني');
+      });
+    }
+
+    function stopPolling() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function startPolling() {
+      stopPolling();
+      if (document.hidden) return;
+      poll();
+      timer = setInterval(poll, 5000);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stopPolling(); return; }
+      if (current) startPolling();
+    });
+
+    window.addEventListener('resize', function () { if (map) map.refresh(); });
+
+    function find() {
+      if (ref) return S.orders.get(ref, token);
+      var last = S.orders.last();
+      if (last) return S.orders.get(last.number, last.token);
+      if (S.remote) return Promise.resolve(null);
+      return S.orders.list().then(function (list) { return list[0] || null; });
+    }
+
+    find().then(function (order) {
+      if (!order) {
+        if (map) map.message('مفيش طلب نتابعه');
+        host.innerHTML = '<div class="empty"><h2>مفيش طلب نتابعه</h2><p>لو لسه طلبت، اطلب من المنيو وهنعرضلك حالة الطلب هنا.</p><a class="btn btn-red" href="menu.html"><span>روح للمنيو</span></a></div>';
+        return;
+      }
+      current = order;
+      document.title = 'طلب ' + order.code + ' — فراي تشيك';
+      $('#orderCode').textContent = order.code;
+      $('#orderDate').textContent = new Date(order.createdAt).toLocaleString('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+
+      if (params.get('new') === '1') {
+        var fresh = $('#fresh');
+        if (fresh) {
+          fresh.hidden = false;
+          if (S.remote) {
+            fresh.innerHTML = '<b style="color:#4ADE80">طلبك وصل للمطعم</b> — هنتصل بيك على ' +
+              '<a href="tel:' + (order.customer.phone || '01093913378') + '" style="color:#4ADE80;text-decoration:underline">' +
+              (order.customer.phone || '01093913378') + '</a> نأكد الطلب. رقم طلبك <b>' + order.code + '</b>.';
+          }
+        }
+      }
+      if (S.remote) {
+        var localNote = $('#localNote');
+        if (localNote) localNote.hidden = true;
+      }
+
+      paintStatus(order.status, order.history);
+      paintElapsed();
+      tickTimer = setInterval(paintElapsed, 30000);
 
       var lines = $('#orderLines');
       lines.innerHTML = (order.lines || []).map(function (l) {
@@ -674,12 +945,30 @@
       $('#custAddr').textContent = order.customer.address || 'استلام من الفرع — المقطم، أول شارع ٩';
       var call = $('#callBtn');
       if (call) call.href = 'tel:' + (order.customer.phone || '01093913378');
+
+      paintDriver(null);
+      startPolling();
+    }).catch(function (err) {
+      host.innerHTML = '<div class="empty"><h2>مش عارفين نجيب الطلب</h2><p>' +
+        (err && err.message ? err.message : 'اتأكد من النت وجرب تاني') +
+        '</p><a class="btn btn-red" href="index.html"><span>الرئيسية</span></a></div>';
     });
+  }
+
+  /* في وضع السيرفر الطلب بيوصل المطعم على طول، فالجملة اللي بتقول
+     "اتسجل على الجهاز" بتبقى غلط — بنستبدلها بحاجة صحيحة. */
+  function applyModeCopy() {
+    if (!S.remote) return;
+    var hint = $('#localHint');
+    if (hint) {
+      hint.innerHTML = 'طلبك بيروح للمطعم على طول، والمطعم بيكلمك على <a href="tel:01093913378" style="color:var(--orange);text-decoration:underline">01093913378</a> يأكد الطلب.';
+    }
   }
 
   /* ---------- boot ------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', function () {
     initChrome();
+    applyModeCopy();
     var page = document.body.dataset.page;
     if (page === 'home') pageHome();
     if (page === 'menu') pageMenu();
