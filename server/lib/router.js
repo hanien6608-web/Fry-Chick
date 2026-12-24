@@ -37,10 +37,21 @@ export async function handle(req, res) {
   }
 
   const url = new URL(req.url || '/', 'http://localhost');
-  const seg = url.pathname.split('/').filter(Boolean);
+  const q = url.searchParams;
+  let pathname = url.pathname;
+  // Vercel: a plain function only matches one path segment, so vercel.json
+  // rewrites every /api/* request here with the tail in __p.
+  const injected = q.get('__p');
+  if (injected && injected !== ':path*') {
+    const bare = pathname.replace(/\/+$/, '');
+    if (bare === '/api/index' || bare === '/api' || bare === '/index' || bare === '') {
+      pathname = '/api/' + injected;
+      q.delete('__p');
+    }
+  }
+  const seg = pathname.split('/').filter(Boolean);
   if (seg[0] === 'api') seg.shift();
   if (seg[0] === 'index') seg.shift();
-  const q = url.searchParams;
   const m = req.method;
   const head = seg[0] || '';
 
