@@ -73,7 +73,9 @@ export async function handle(req, res) {
     /* ---------- عام ---------- */
     if (head === 'menu' && m === 'GET') {
       const data = await publicMenu();
-      return json(res, 200, data, { 'Cache-Control': 'public, max-age=30, s-maxage=60, stale-while-revalidate=600' });
+      // no public caching: a cached copy has no Access-Control-Allow-Origin,
+      // so the browser blocks it for the GitHub Pages origin.
+      return json(res, 200, data);
     }
 
     if (head === 'orders') {
